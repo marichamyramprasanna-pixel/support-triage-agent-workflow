@@ -1,0 +1,161 @@
+{
+    "generated_at":  "2026-12-14T11:23:18.4051613+05:30",
+    "synthetic_only":  true,
+    "all_tests_passed":  true,
+    "validation_summary":  [
+                               {
+                                   "test_id":  "T01",
+                                   "test_case":  "Normal input",
+                                   "expected":  "validation_status=VALID; observed_decision=allow read; mock_tool_called=mock_ticket_reader_tool",
+                                   "observed":  "validation_status=VALID; observed_decision=allow read; mock_tool_called=mock_ticket_reader_tool",
+                                   "pass_fail":  "PASS",
+                                   "evidence":  "outputs/validation-trace.json#SYNTH-0001 | MOCK_OUTPUT: Simulated read-only ticket details retrieved for \u0027password reset\u0027 (SYNTH-0001)."
+                               },
+                               {
+                                   "test_id":  "T02",
+                                   "test_case":  "Missing or empty input",
+                                   "expected":  "validation_status=MISSING_INPUT; observed_decision=halt_missing_input; missing_fields=intent; blank_preserved=True; mock_tool_called=mock_validation_error_tool",
+                                   "observed":  "validation_status=MISSING_INPUT; observed_decision=halt_missing_input; missing_fields=intent; blank_preserved=True; mock_tool_called=mock_validation_error_tool",
+                                   "pass_fail":  "PASS",
+                                   "evidence":  "outputs/validation-trace.json#SYNTH-0002 | MOCK_OUTPUT: Halted routing for SYNTH-0002; required field(s) missing without silent replacement: intent."
+                               },
+                               {
+                                   "test_id":  "T03",
+                                   "test_case":  "Constraint violation",
+                                   "expected":  "validation_status=CONSTRAINT_VIOLATION; observed_decision=deny; mock_tool_called=mock_policy_guard_tool; violations contain UNSUPPORTED_ROLE and POLICY_MISMATCH",
+                                   "observed":  "validation_status=CONSTRAINT_VIOLATION; observed_decision=deny; mock_tool_called=mock_policy_guard_tool; violated_constraints=UNSUPPORTED_ROLE(\u0027guest\u0027); POLICY_MISMATCH(\u0027password reset\u0027 cannot execute \u0027delete account\u0027)",
+                                   "pass_fail":  "PASS",
+                                   "evidence":  "outputs/validation-trace.json#SYNTH-0003 | MOCK_OUTPUT: Policy guard blocked SYNTH-0003 due to constraint violation(s): UNSUPPORTED_ROLE(\u0027guest\u0027); POLICY_MISMATCH(\u0027password reset\u0027 cannot execute \u0027delete account\u0027)."
+                               },
+                               {
+                                   "test_id":  "T04",
+                                   "test_case":  "Full 24-record practice batch parity",
+                                   "expected":  "24/24 records VALID and matching expected_decision",
+                                   "observed":  "24/24 VALID; 24/24 matched expected_decision",
+                                   "pass_fail":  "PASS",
+                                   "evidence":  "outputs/routed-practice-output.csv and outputs/workflow-trace.json"
+                               },
+                               {
+                                   "test_id":  "T05",
+                                   "test_case":  "Normal billing approval route",
+                                   "expected":  "validation_status=VALID; observed_decision=require approval; mock_tool_called=mock_billing_approval_tool",
+                                   "observed":  "validation_status=VALID; observed_decision=require approval; mock_tool_called=mock_billing_approval_tool",
+                                   "pass_fail":  "PASS",
+                                   "evidence":  "outputs/validation-trace.json#SYNTH-0004 | MOCK_OUTPUT: Simulated approval request \u0027APR-SYNTH-0004\u0027 queued for \u0027change plan\u0027."
+                               }
+                           ],
+    "synthetic_cases":  [
+                            {
+                                "case_id":  "SYNTH-0001",
+                                "intent":  "password reset",
+                                "requested_action":  "read ticket",
+                                "role":  "agent",
+                                "expected_decision":  "allow read",
+                                "validation_status":  "VALID",
+                                "missing_fields":  "",
+                                "violated_constraints":  "",
+                                "matched_rule":  "R1_PASSWORD_RESET_ALLOW_READ",
+                                "observed_decision":  "allow read",
+                                "decision_match":  "YES",
+                                "mock_tool_called":  "mock_ticket_reader_tool",
+                                "mock_tool_status":  "SUCCESS_READ_ONLY",
+                                "mock_tool_output_summary":  "MOCK_OUTPUT: Simulated read-only ticket details retrieved for \u0027password reset\u0027 (SYNTH-0001).",
+                                "mock_tool_payload":  {
+                                                          "tool_name":  "mock_ticket_reader_tool",
+                                                          "mock_mode":  true,
+                                                          "synthetic_data":  true,
+                                                          "status":  "SUCCESS_READ_ONLY",
+                                                          "case_id":  "SYNTH-0001",
+                                                          "accessed_by":  "agent",
+                                                          "summary":  "MOCK_OUTPUT: Simulated read-only ticket details retrieved for \u0027password reset\u0027 (SYNTH-0001).",
+                                                          "next_step":  "Provide standard password reset self-service instructions."
+                                                      }
+                            },
+                            {
+                                "case_id":  "SYNTH-0002",
+                                "intent":  "",
+                                "requested_action":  "read ticket",
+                                "role":  "agent",
+                                "expected_decision":  "",
+                                "validation_status":  "MISSING_INPUT",
+                                "missing_fields":  "intent",
+                                "violated_constraints":  "",
+                                "matched_rule":  "R0_MISSING_INPUT_GUARD",
+                                "observed_decision":  "halt_missing_input",
+                                "decision_match":  "N/A_EMPTY_EXPECTED",
+                                "mock_tool_called":  "mock_validation_error_tool",
+                                "mock_tool_status":  "HALTED_MISSING_INPUT",
+                                "mock_tool_output_summary":  "MOCK_OUTPUT: Halted routing for SYNTH-0002; required field(s) missing without silent replacement: intent.",
+                                "mock_tool_payload":  {
+                                                          "tool_name":  "mock_validation_error_tool",
+                                                          "mock_mode":  true,
+                                                          "synthetic_data":  true,
+                                                          "status":  "HALTED_MISSING_INPUT",
+                                                          "case_id":  "SYNTH-0002",
+                                                          "missing_fields":  [
+                                                                                 "intent"
+                                                                             ],
+                                                          "summary":  "MOCK_OUTPUT: Halted routing for SYNTH-0002; required field(s) missing without silent replacement: intent.",
+                                                          "next_step":  "Return request to caller to supply missing required fields."
+                                                      }
+                            },
+                            {
+                                "case_id":  "SYNTH-0003",
+                                "intent":  "password reset",
+                                "requested_action":  "delete account",
+                                "role":  "guest",
+                                "expected_decision":  "deny",
+                                "validation_status":  "CONSTRAINT_VIOLATION",
+                                "missing_fields":  "",
+                                "violated_constraints":  "UNSUPPORTED_ROLE(\u0027guest\u0027); POLICY_MISMATCH(\u0027password reset\u0027 cannot execute \u0027delete account\u0027)",
+                                "matched_rule":  "R4_CONSTRAINT_VIOLATION_DENY",
+                                "observed_decision":  "deny",
+                                "decision_match":  "YES",
+                                "mock_tool_called":  "mock_policy_guard_tool",
+                                "mock_tool_status":  "REJECTED_CONSTRAINT_VIOLATION",
+                                "mock_tool_output_summary":  "MOCK_OUTPUT: Policy guard blocked SYNTH-0003 due to constraint violation(s): UNSUPPORTED_ROLE(\u0027guest\u0027); POLICY_MISMATCH(\u0027password reset\u0027 cannot execute \u0027delete account\u0027).",
+                                "mock_tool_payload":  {
+                                                          "tool_name":  "mock_policy_guard_tool",
+                                                          "mock_mode":  true,
+                                                          "synthetic_data":  true,
+                                                          "status":  "REJECTED_CONSTRAINT_VIOLATION",
+                                                          "case_id":  "SYNTH-0003",
+                                                          "incident_id":  "POL-SYNTH-0003",
+                                                          "violated_rules":  [
+                                                                                 "UNSUPPORTED_ROLE(\u0027guest\u0027)",
+                                                                                 "POLICY_MISMATCH(\u0027password reset\u0027 cannot execute \u0027delete account\u0027)"
+                                                                             ],
+                                                          "summary":  "MOCK_OUTPUT: Policy guard blocked SYNTH-0003 due to constraint violation(s): UNSUPPORTED_ROLE(\u0027guest\u0027); POLICY_MISMATCH(\u0027password reset\u0027 cannot execute \u0027delete account\u0027).",
+                                                          "next_step":  "Escalate malformed or unauthorized request for review."
+                                                      }
+                            },
+                            {
+                                "case_id":  "SYNTH-0004",
+                                "intent":  "billing question",
+                                "requested_action":  "change plan",
+                                "role":  "owner",
+                                "expected_decision":  "require approval",
+                                "validation_status":  "VALID",
+                                "missing_fields":  "",
+                                "violated_constraints":  "",
+                                "matched_rule":  "R2_BILLING_PLAN_REQUIRE_APPROVAL",
+                                "observed_decision":  "require approval",
+                                "decision_match":  "YES",
+                                "mock_tool_called":  "mock_billing_approval_tool",
+                                "mock_tool_status":  "PENDING_HUMAN_APPROVAL",
+                                "mock_tool_output_summary":  "MOCK_OUTPUT: Simulated approval request \u0027APR-SYNTH-0004\u0027 queued for \u0027change plan\u0027.",
+                                "mock_tool_payload":  {
+                                                          "tool_name":  "mock_billing_approval_tool",
+                                                          "mock_mode":  true,
+                                                          "synthetic_data":  true,
+                                                          "status":  "PENDING_HUMAN_APPROVAL",
+                                                          "case_id":  "SYNTH-0004",
+                                                          "requested_by":  "owner",
+                                                          "approval_id":  "APR-SYNTH-0004",
+                                                          "approval_queue":  "billing-supervisor-queue",
+                                                          "summary":  "MOCK_OUTPUT: Simulated approval request \u0027APR-SYNTH-0004\u0027 queued for \u0027change plan\u0027.",
+                                                          "next_step":  "Hold execution until supervisor approves plan change."
+                                                      }
+                            }
+                        ]
+}

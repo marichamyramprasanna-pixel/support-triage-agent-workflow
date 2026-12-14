@@ -1,0 +1,5 @@
+case_id,intent,requested_action,role,expected_decision,synthetic_label,test_note
+SYNTH-0001,password reset,read ticket,agent,allow read,SYNTHETIC_TEST_DATA,T01 Normal input test case
+SYNTH-0002,,read ticket,agent,,SYNTHETIC_TEST_DATA,T02 Missing or empty intent and expected_decision
+SYNTH-0003,password reset,delete account,guest,deny,SYNTHETIC_TEST_DATA,T03 Constraint violation: invalid role 'guest' and restricted action 'delete account'
+SYNTH-0004,billing question,change plan,owner,require approval,SYNTHETIC_TEST_DATA,T05 Normal billing approval route check

@@ -1,0 +1,14 @@
+﻿Baseline reconstructed: 24 records (24 valid, 0 with blanks) -> C:\Users\maric\OneDrive\Desktop\anti gravity\internship t2\workflow\..\baseline\reconstructed-baseline.csv
+Workflow completed: 24 cases processed (24 matched expected_decision). CSV -> C:\Users\maric\OneDrive\Desktop\anti gravity\internship t2\workflow\..\outputs\routed-practice-output.csv | Trace -> C:\Users\maric\OneDrive\Desktop\anti gravity\internship t2\workflow\..\outputs\workflow-trace.json
+
+test_id test_case                            pass_fail observed                                                        
+------- ---------                            --------- --------                                                        
+T01     Normal input                         PASS      validation_status=VALID; observed_decision=allow read; mock_t...
+T02     Missing or empty input               PASS      validation_status=MISSING_INPUT; observed_decision=halt_missi...
+T03     Constraint violation                 PASS      validation_status=CONSTRAINT_VIOLATION; observed_decision=den...
+T04     Full 24-record practice batch parity PASS      24/24 VALID; 24/24 matched expected_decision                    
+T05     Normal billing approval route        PASS      validation_status=VALID; observed_decision=require approval; ...
+
+
+
+Validation results saved to C:\Users\maric\OneDrive\Desktop\anti gravity\internship t2\tests\..\outputs\validation-results.csv (all_tests_passed=True)

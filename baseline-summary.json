@@ -1,0 +1,71 @@
+{
+    "generated_at":  "2026-12-14T11:23:17.6452199+05:30",
+    "source_file":  "inputs/practice-data.csv",
+    "data_origin":  "synthetic_practice",
+    "total_records":  24,
+    "valid_records":  24,
+    "records_with_blanks":  0,
+    "fields_preserved":  [
+                             "case_id",
+                             "intent",
+                             "requested_action",
+                             "role",
+                             "expected_decision"
+                         ],
+    "intent_counts":  [
+                          {
+                              "value":  "password reset",
+                              "count":  8
+                          },
+                          {
+                              "value":  "billing question",
+                              "count":  8
+                          },
+                          {
+                              "value":  "unknown request",
+                              "count":  8
+                          }
+                      ],
+    "action_counts":  [
+                          {
+                              "value":  "read ticket",
+                              "count":  8
+                          },
+                          {
+                              "value":  "change plan",
+                              "count":  8
+                          },
+                          {
+                              "value":  "delete account",
+                              "count":  8
+                          }
+                      ],
+    "role_counts":  [
+                        {
+                            "value":  "agent",
+                            "count":  10
+                        },
+                        {
+                            "value":  "owner",
+                            "count":  8
+                        },
+                        {
+                            "value":  "requester",
+                            "count":  6
+                        }
+                    ],
+    "decision_counts":  [
+                            {
+                                "value":  "allow read",
+                                "count":  8
+                            },
+                            {
+                                "value":  "require approval",
+                                "count":  8
+                            },
+                            {
+                                "value":  "deny",
+                                "count":  8
+                            }
+                        ]
+}
